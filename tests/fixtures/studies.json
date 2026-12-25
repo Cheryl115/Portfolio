@@ -1,0 +1,10 @@
+[
+  {
+    "id": "fixture-study",
+    "title": "Fixture study used only by the tests",
+    "question": "Does the studies section appear when a study exists?",
+    "methods": ["Interviews"],
+    "status": "Ongoing",
+    "summary": "Used only to check the visibility rules."
+  }
+]

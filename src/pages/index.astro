@@ -1,0 +1,189 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../lib/profile';
+
+const byOrder = (a: any, b: any) => a.data.order - b.data.order;
+const themes = (await getCollection('themes')).sort(byOrder);
+const tools = (await getCollection('tools')).sort(byOrder);
+const studies = await getCollection('studies');
+const publications = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+
+const typeLabel = { 'peer-reviewed': 'Peer-reviewed', preprint: 'Preprint', poster: 'Poster', workshop: 'Workshop', essay: 'Essay' } as const;
+const first = tools[0]?.id;
+---
+<Base>
+  <Header />
+  <main id="main">
+    <span id="top"></span>
+
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-text">
+        <p class="hero-name">{profile.displayName}</p>
+        <h1 id="headline">{profile.headline}</h1>
+        <p class="lead">{profile.supportingLine}</p>
+      </div>
+      <aside class="current" aria-label="Currently">
+        <div class="current-head">
+          {profile.photo && <img src={profile.photo} alt={`Portrait of ${profile.shortName}`} width="56" height="56" />}
+          <span>{profile.position}, {profile.programme}, {profile.university}</span>
+        </div>
+        <span>Advised by <a href={profile.advisor.url}>{profile.advisor.name}</a></span>
+        <span class="pill">{profile.openTo}</span>
+      </aside>
+    </section>
+
+    <section id="research" class="section wrap" aria-labelledby="research-h">
+      <h2 id="research-h">Research</h2>
+      <ul class="themes">
+        {themes.map((t) => (
+          <li class="theme">
+            <h3>{t.data.title}</h3>
+            <p class="muted">{t.data.question}</p>
+          </li>
+        ))}
+      </ul>
+      {profile.currentlyExploring && (
+        <p class="exploring"><strong>Currently exploring:</strong> {profile.currentlyExploring}</p>
+      )}
+    </section>
+
+    {studies.length > 0 && (
+      <section id="studies" class="section wrap" aria-labelledby="studies-h">
+        <h2 id="studies-h">Selected research</h2>
+        <ul class="studies">
+          {studies.map((s) => (
+            <li class="study">
+              <span class="tag">{s.data.status}</span>
+              <h3>{s.data.title}</h3>
+              <p><strong>Question:</strong> {s.data.question}</p>
+              <p class="muted">{s.data.summary}</p>
+              {s.data.methods.length > 0 && <p class="pub-meta">{s.data.methods.join(' · ')}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {publications.length > 0 && (
+      <section id="publications" class="section wrap" aria-labelledby="pubs-h">
+        <h2 id="pubs-h">Publications</h2>
+        <ol class="pubs">
+          {publications.map((p) => (
+            <li class="pub">
+              <span><span class="tag">{typeLabel[p.data.type]}</span>{p.data.status && <span class="pub-meta">{p.data.status}</span>}</span>
+              <span class="pub-title">{p.data.title}</span>
+              <span>
+                {p.data.authors.map((a, i) => (
+                  <>{i > 0 && ', '}{a === profile.publishingName ? <strong>{a}</strong> : a}</>
+                ))}
+              </span>
+              <span class="pub-meta">{p.data.venue}, {p.data.year}</span>
+              <span class="pub-links">
+                {p.data.links.pdf && <a href={p.data.links.pdf}>PDF</a>}
+                {p.data.links.doi && <a href={p.data.links.doi}>DOI</a>}
+                {p.data.links.other && <a href={p.data.links.other}>Link</a>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <section id="toolkit" class="band" aria-labelledby="toolkit-h">
+      <div class="wrap">
+        <div class="intro">
+          <h2 id="toolkit-h">My toolkit</h2>
+          <p class="muted">The methods and making skills I bring to research, from my years in product design. Pick up a tool to see where I've used it.</p>
+        </div>
+        <div class="toolkit" data-toolkit>
+          <ul class="tool-list">
+            {tools.map((t) => (
+              <li>
+                <button class="tool" type="button" aria-pressed={t.id === first ? 'true' : 'false'} aria-controls={`tool-${t.id}`} data-tool={t.id}>
+                  <span class="tool-kind">{t.data.kind}</span>
+                  <span class="tool-name">{t.data.name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div class="panels" aria-live="polite">
+            {tools.map((t) => (
+              <article class="panel" id={`tool-${t.id}`} aria-labelledby={`tool-${t.id}-h`}>
+                {t.data.image && <img src={t.data.image} alt={t.data.imageAlt ?? ''} loading="lazy" />}
+                <div class="panel-body">
+                  <h3 id={`tool-${t.id}-h`}>{t.data.name}</h3>
+                  <p>{t.data.meaning}</p>
+                  <div class="evidence">
+                    <span class="evidence-where">{t.data.label}: {t.data.project}</span>
+                    <span class="evidence-meta">{t.data.meta}</span>
+                    <strong>{t.data.outcome}</strong>
+                    <p class="muted">{t.data.body}</p>
+                  </div>
+                  {t.data.quote && (
+                    <figure class="quote">
+                      <blockquote>“{t.data.quote}”</blockquote>
+                      {t.data.quoteBy && <figcaption>{t.data.quoteBy}</figcaption>}
+                    </figure>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about wrap" aria-labelledby="about-h">
+      {profile.photo && <img src={profile.photo} alt={`Photo of ${profile.shortName}`} width="200" height="200" />}
+      <div class="about-text">
+        <h2 id="about-h">Hi, I'm {profile.shortName}</h2>
+        {profile.about.map((p, i) => <p class={i > 0 ? 'muted' : undefined}>{p}</p>)}
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section id="contact" class="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">{profile.contactHeading}</h2>
+        <ul class="contact-links">
+          <li><a class="btn btn-accent" href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a class="btn" href={profile.linkedin}>LinkedIn</a></li>
+          {profile.orcid && <li><a class="btn" href={profile.orcid}>ORCID</a></li>}
+          {profile.googleScholar && <li><a class="btn" href={profile.googleScholar}>Google Scholar</a></li>}
+          {profile.cv && <li><a class="btn" href={profile.cv}>CV (PDF)</a></li>}
+        </ul>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  // Toolkit: one panel at a time. Without JavaScript every panel stays visible.
+  const root = document.querySelector('[data-toolkit]');
+  if (root) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tool]'));
+    const show = (id: string) => {
+      for (const b of buttons) {
+        const on = b.dataset.tool === id;
+        b.setAttribute('aria-pressed', String(on));
+        const panel = document.getElementById(`tool-${b.dataset.tool}`);
+        if (panel) panel.hidden = !on;
+      }
+    };
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        show(b.dataset.tool!);
+        // On narrow screens the panel sits below the tiles: bring it into view.
+        const panel = document.getElementById(`tool-${b.dataset.tool}`);
+        if (panel && window.matchMedia('(max-width: 720px)').matches) {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+        }
+      }),
+    );
+    if (buttons[0]) show(buttons[0].dataset.tool!);
+  }
+</script>

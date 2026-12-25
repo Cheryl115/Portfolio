@@ -1,0 +1,20 @@
+[
+  {
+    "id": "stigma",
+    "order": 1,
+    "title": "Reducing mental-health stigma",
+    "question": "How technology adds to students' academic stress, and what makes it easier to ask for help."
+  },
+  {
+    "id": "empathy",
+    "order": 2,
+    "title": "Empathy",
+    "question": "How tangible, hands-on interfaces help people put hard feelings into words."
+  },
+  {
+    "id": "safety",
+    "order": 3,
+    "title": "Safety",
+    "question": "How robots that share a factory floor with people should be designed to keep them safe."
+  }
+]

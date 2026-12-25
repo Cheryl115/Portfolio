@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import { profile } from '../lib/profile';
+
+interface Props { onHome?: boolean }
+const { onHome = true } = Astro.props;
+const base = onHome ? '' : '/';
+
+const hasStudies = (await getCollection('studies')).length > 0;
+const hasPublications = (await getCollection('publications')).length > 0;
+
+const links = [
+  { href: `${base}#research`, label: 'Research' },
+  ...(hasStudies ? [{ href: `${base}#studies`, label: 'Studies' }] : []),
+  ...(hasPublications ? [{ href: `${base}#publications`, label: 'Publications' }] : []),
+  { href: `${base}#toolkit`, label: 'Toolkit' },
+  { href: `${base}#about`, label: 'About' },
+  { href: `${base}#contact`, label: 'Contact' },
+  ...(profile.cv ? [{ href: profile.cv, label: 'CV' }] : []),
+];
+---
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="logo" href={onHome ? '#top' : '/'} aria-label={`${profile.shortName}, home`}>
+      <img src="/images/cheryl-mark-96.png" srcset="/images/cheryl-mark-96.png 1x, /images/cheryl-mark-192.png 2x" alt="" width="44" height="44" />
+      <span>{profile.shortName}</span>
+    </a>
+    <ul class="nav-links">
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+<script>
+  // A tap on a touch screen has no hover, so play the wobble on tap as well.
+  const logo = document.querySelector<HTMLElement>('.logo');
+  logo?.addEventListener('pointerdown', () => {
+    logo.classList.remove('is-wobbling');
+    void logo.offsetWidth;
+    logo.classList.add('is-wobbling');
+  });
+  logo?.addEventListener('animationend', () => logo.classList.remove('is-wobbling'));
+</script>

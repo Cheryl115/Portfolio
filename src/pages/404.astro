@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base title="Page not found" path="/404" noindex>
+  <Header onHome={false} />
+  <main id="main" class="wrap section" style="padding-block:96px">
+    <h1 style="font-size:40px;line-height:48px">This page wandered off</h1>
+    <p class="lead">The page you're looking for isn't here. It may have moved when this site was rebuilt.</p>
+    <p><a class="btn btn-accent" href="/">Back to the home page</a></p>
+  </main>
+  <Footer />
+</Base>

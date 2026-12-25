@@ -1,0 +1,11 @@
+[
+  {
+    "id": "fixture-paper",
+    "title": "Fixture paper used only by the tests",
+    "authors": ["A. Researcher", "Wan-Chun Fang", "B. Researcher"],
+    "year": 2027,
+    "venue": "Test Venue",
+    "type": "poster",
+    "links": { "pdf": "https://example.org/paper.pdf" }
+  }
+]
