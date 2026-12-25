@@ -137,7 +137,7 @@ const first = tools[0]?.id;
     </section>
 
     <section id="about" class="about wrap" aria-labelledby="about-h">
-      {profile.photo && <img src={profile.photo} alt={`Photo of ${profile.shortName}`} width="200" height="200" />}
+      {profile.aboutPhoto && <img src={profile.aboutPhoto} alt={profile.aboutPhotoAlt} width="800" height="526" loading="lazy" />}
       <div class="about-text">
         <h2 id="about-h">Hi, I'm {profile.shortName}</h2>
         {profile.about.map((p, i) => <p class={i > 0 ? 'muted' : undefined}>{p}</p>)}

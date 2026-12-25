@@ -26,6 +26,8 @@ const schema = z.object({
   googleScholar: optionalUrl,
   cv: z.string(),
   photo: z.string(),
+  aboutPhoto: z.string().default(''),
+  aboutPhotoAlt: z.string().default(''),
   goatcounter: z.string(),
 });
 

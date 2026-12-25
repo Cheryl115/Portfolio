@@ -85,6 +85,16 @@ test.describe('links', () => {
     }
   });
 
+  test('every image loads and has alt text', async ({ page }) => {
+    await page.goto('/');
+    const imgs = await page.locator('img').evaluateAll((els) => els.map((e) => ({ src: e.getAttribute('src')!, alt: e.getAttribute('alt') })));
+    for (const i of imgs) {
+      expect(i.alt, `alt on ${i.src}`).not.toBeNull();
+      expect((await page.request.get(i.src)).status(), i.src).toBe(200);
+    }
+    for (const t of tools.filter((x) => 'image' in x)) expect((t as any).imageAlt, t.id).toBeTruthy();
+  });
+
   test('unknown pages get the 404 page with a way home', async ({ page }) => {
     const res = await page.goto('/works/timesaw');
     expect(res?.status()).toBe(404);

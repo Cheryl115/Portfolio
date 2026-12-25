@@ -78,17 +78,5 @@
     "body": "Streamlined UI/UX and design-dev flow, turning 30+ ideas into shipped features. Developers had been designing screens while coding, which led to inconsistent components and fragmented user flows. I standardised recurring components, mapped the current flow to find gaps and missing states, and wrote design documentation, annotated handoffs and asynchronous video walkthroughs.",
     "quote": "Cheryl brought strong design skills and smooth teamwork — turning ideas into clear, thoughtful visuals.",
     "quoteBy": "Roy Lin, CEO, RollBytes Inc."
-  },
-  {
-    "id": "tools-for-designers",
-    "order": 7,
-    "kind": "Making",
-    "name": "Making tools for designers",
-    "meaning": "Building small tools that make other designers' work easier.",
-    "label": "What I founded",
-    "project": "Design ToolCat",
-    "meta": "Founder",
-    "outcome": "Figma tools for student designers",
-    "body": "Made by student designers, with clarity and collaboration in mind."
   }
 ]
