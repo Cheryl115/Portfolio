@@ -14,22 +14,28 @@ const themes = defineCollection({
   }),
 });
 
-const tools = defineCollection({
-  loader: file('src/data/tools.json'),
+const projects = defineCollection({
+  loader: file('src/data/projects.json'),
   schema: z.object({
     order: z.number(),
-    kind: z.enum(['Method', 'Craft', 'Making']),
-    name: z.string().min(1),
-    meaning: z.string().min(1),
-    label: z.string().min(1),
-    project: z.string().min(1),
-    meta: z.string().min(1),
+    title: z.string().min(1),
+    role: z.string().min(1),
+    years: z.string().min(1),
     outcome: z.string().min(1),
-    body: z.string().min(1),
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
-    quote: z.string().optional(),
-    quoteBy: z.string().optional(),
+    image: z.string().min(1),
+    imageAlt: z.string().min(1),
+    link: z.string().url().optional(),
+  }),
+});
+
+const experience = defineCollection({
+  loader: file('src/data/experience.json'),
+  schema: z.object({
+    order: z.number(),
+    group: z.enum(['Education', 'Industry']),
+    when: z.string().min(1),
+    title: z.string().min(1),
+    place: z.string().min(1),
   }),
 });
 
@@ -59,4 +65,4 @@ const studies = defineCollection({
   }),
 });
 
-export const collections = { themes, tools, publications, studies };
+export const collections = { themes, projects, experience, publications, studies };

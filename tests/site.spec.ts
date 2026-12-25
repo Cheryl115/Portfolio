@@ -1,16 +1,17 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import profile from '../src/data/profile.json' with { type: 'json' };
-import tools from '../src/data/tools.json' with { type: 'json' };
+import projects from '../src/data/projects.json' with { type: 'json' };
+import experience from '../src/data/experience.json' with { type: 'json' };
 
 test.describe('identity', () => {
   test('shows both names, the headline, programme and advisor', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveTitle(/Cheryl/);
     await expect(page).toHaveTitle(/Wan-Chun/);
-    await expect(page.locator('h1')).toHaveText(profile.headline);
-    await expect(page.getByText(profile.displayName).first()).toBeVisible();
-    await expect(page.getByText(profile.programme, { exact: false })).toBeVisible();
+    await expect(page.locator('h1')).toHaveText(profile.displayName);
+    await expect(page.locator('.tagline')).toHaveText(profile.headline);
+    await expect(page.locator('.role')).toContainText(profile.programme);
     const advisor = page.getByRole('link', { name: profile.advisor.name });
     await expect(advisor).toHaveAttribute('href', profile.advisor.url);
     await expect(page.locator('h1')).toHaveCount(1);
@@ -38,39 +39,37 @@ test.describe('hidden until there is content', () => {
   });
 });
 
-test.describe('toolkit', () => {
-  test('one tool open at a time', async ({ page }) => {
+test.describe('design work and experience', () => {
+  test('four project cards with full-bleed images and the original outcome lines', async ({ page }) => {
     await page.goto('/');
-    const buttons = page.locator('[data-tool]');
-    await expect(buttons).toHaveCount(tools.length);
-    await expect(buttons.first()).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator(`#tool-${tools[0].id}`)).toBeVisible();
-    await expect(page.locator(`#tool-${tools[1].id}`)).toBeHidden();
-
-    await buttons.nth(3).click();
-    await expect(buttons.nth(3)).toHaveAttribute('aria-pressed', 'true');
-    await expect(buttons.first()).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator(`#tool-${tools[3].id}`)).toBeVisible();
-    await expect(page.locator(`#tool-${tools[3].id}`)).toContainText(tools[3].outcome);
-    await expect(page.locator(`#tool-${tools[0].id}`)).toBeHidden();
-  });
-
-  test('every tool is readable without JavaScript', async ({ browser }) => {
-    const ctx = await browser.newContext({ javaScriptEnabled: false });
-    const page = await ctx.newPage();
-    await page.goto('/');
-    for (const t of tools) await expect(page.locator(`#tool-${t.id}`)).toBeVisible();
-    await ctx.close();
-  });
-
-  test('every quote is shown with its source', async ({ page }) => {
-    await page.goto('/');
-    for (const t of tools.filter((x) => 'quote' in x)) {
-      await page.locator(`[data-tool="${t.id}"]`).click();
-      const panel = page.locator(`#tool-${t.id}`);
-      await expect(panel.locator('blockquote')).toContainText((t as any).quote);
-      await expect(panel.locator('figcaption')).toHaveText((t as any).quoteBy);
+    const cards = page.locator('#design .work');
+    await expect(cards).toHaveCount(projects.length);
+    for (const [i, p] of projects.entries()) {
+      const card = cards.nth(i);
+      await expect(card.locator('h3')).toHaveText(p.title);
+      await expect(card).toContainText(p.outcome);
+      await expect(card.locator('img')).toHaveAttribute('alt', p.imageAlt);
     }
+  });
+
+  test('education and industry rows each stay on one line on a computer', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const rows = page.locator('#experience .row');
+    await expect(rows).toHaveCount(experience.length);
+    for (let i = 0; i < experience.length; i++) {
+      const h = await rows.nth(i).evaluate((el) => el.getBoundingClientRect().height);
+      expect(h, experience[i].title).toBeLessThan(40);
+    }
+    await expect(page.locator('#experience')).toContainText('2026 – Present');
+  });
+
+  test('the photo is as tall as the intro text', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const photo = await page.locator('.intro-photo').boundingBox();
+    const text = await page.locator('.intro-text').boundingBox();
+    expect(Math.abs(photo!.height - text!.height)).toBeLessThan(2);
   });
 });
 
@@ -92,7 +91,6 @@ test.describe('links', () => {
       expect(i.alt, `alt on ${i.src}`).not.toBeNull();
       expect((await page.request.get(i.src)).status(), i.src).toBe(200);
     }
-    for (const t of tools.filter((x) => 'image' in x)) expect((t as any).imageAlt, t.id).toBeTruthy();
   });
 
   test('unknown pages get the 404 page with a way home', async ({ page }) => {

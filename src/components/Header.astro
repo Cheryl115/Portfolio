@@ -13,8 +13,8 @@ const links = [
   { href: `${base}#research`, label: 'Research' },
   ...(hasStudies ? [{ href: `${base}#studies`, label: 'Studies' }] : []),
   ...(hasPublications ? [{ href: `${base}#publications`, label: 'Publications' }] : []),
-  { href: `${base}#toolkit`, label: 'Toolkit' },
-  { href: `${base}#about`, label: 'About' },
+  { href: `${base}#design`, label: 'Design work' },
+  { href: `${base}#experience`, label: 'Experience' },
   { href: `${base}#contact`, label: 'Contact' },
   ...(profile.cv ? [{ href: profile.cv, label: 'CV' }] : []),
 ];
@@ -22,7 +22,7 @@ const links = [
 <header class="site-header">
   <nav class="nav wrap" aria-label="Main">
     <a class="logo" href={onHome ? '#top' : '/'} aria-label={`${profile.shortName}, home`}>
-      <img src="/images/cheryl-mark-96.png" srcset="/images/cheryl-mark-96.png 1x, /images/cheryl-mark-192.png 2x" alt="" width="44" height="44" />
+      <img src="/images/cheryl-mark-96.png" srcset="/images/cheryl-mark-96.png 1x, /images/cheryl-mark-192.png 2x" alt="" width="40" height="40" />
       <span>{profile.shortName}</span>
     </a>
     <ul class="nav-links">

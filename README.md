@@ -8,9 +8,10 @@ All the words live in `src/data/`. You never need to touch the layout to change 
 
 | What | File |
 | --- | --- |
-| Name, headline, programme, advisor, "Currently exploring", About, contact links | `src/data/profile.json` |
+| Name, headline, programme, advisor, short bio, "Currently exploring", contact links, photo | `src/data/profile.json` |
 | The three research themes | `src/data/themes.json` |
-| The toolkit (one entry per tool) | `src/data/tools.json` |
+| Design work cards (title, role, years, outcome, image) | `src/data/projects.json` |
+| Education and industry rows | `src/data/experience.json` |
 | Publications | `src/data/publications.json` |
 | Research studies | `src/data/studies.json` |
 
@@ -55,11 +56,11 @@ Add an entry to `src/data/studies.json` with `id`, `title`, `question`, `methods
 ### ORCID, Google Scholar, photo
 
 - **ORCID and Google Scholar:** set `orcid` and `googleScholar` in `profile.json` to the full profile URLs. Each one shows up only once it's set.
-- **Photo:** put the image in `public/images/` and set `"photo": "/images/your-photo.jpg"`. It then appears in the "Currently" card and the About section.
+- **Photo:** the photo beside the intro is `public/images/cheryl-headshot.jpg`. To change it, replace that file, or set `"photo"` in `profile.json` to another image. It's stretched to the height of the intro text, so a portrait photo works best.
 
-### Toolkit images
+### Design work cards
 
-To add an image to a tool, put it in `public/images/`, then add `"image": "/images/….jpg"` and `"imageAlt": "what the image shows"` to that tool's entry in `tools.json`.
+Each entry in `src/data/projects.json` is one card. Put its image in `public/images/` (16:10 works best), and set `image` and `imageAlt`. If you add `"link": "https://…"`, the whole card becomes a link.
 
 ### Visitor counts (GoatCounter)
 
@@ -83,7 +84,7 @@ The tests check what visitors see:
 
 - both names and the advisor link
 - the hidden sections staying hidden until they have content, and appearing once they do
-- the toolkit
+- the four design-work cards, the one-line experience rows and the photo matching the intro height
 - links
 - accessibility, with no serious axe issues
 - phone width (360px)

@@ -18,7 +18,7 @@ const schema = z.object({
   advisor: z.object({ name: z.string().min(1), url: z.string().url() }),
   openTo: z.string().min(1),
   currentlyExploring: z.string(),
-  about: z.array(z.string().min(1)).min(1),
+  bio: z.array(z.string().min(1)).min(1),
   contactHeading: z.string().min(1),
   email: z.string().email(),
   linkedin: z.string().url(),
@@ -26,8 +26,6 @@ const schema = z.object({
   googleScholar: optionalUrl,
   cv: z.string(),
   photo: z.string(),
-  aboutPhoto: z.string().default(''),
-  aboutPhotoAlt: z.string().default(''),
   goatcounter: z.string(),
 });
 

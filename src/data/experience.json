@@ -1,0 +1,50 @@
+[
+  {
+    "id": "phd",
+    "order": 1,
+    "group": "Education",
+    "when": "2026 – Present",
+    "title": "PhD",
+    "place": "School of Applied and Creative Computing, Purdue University"
+  },
+  {
+    "id": "ms",
+    "order": 2,
+    "group": "Education",
+    "when": "2024 – 2026",
+    "title": "M.S. in UX Design",
+    "place": "Purdue University"
+  },
+  {
+    "id": "bs",
+    "order": 3,
+    "group": "Education",
+    "when": "2017 – 2021",
+    "title": "B.S. in Computer Science",
+    "place": "National Chung Cheng University"
+  },
+  {
+    "id": "miraphoto",
+    "order": 4,
+    "group": "Industry",
+    "when": "May – Aug 2025",
+    "title": "UI/UX Design Intern",
+    "place": "Miraphoto"
+  },
+  {
+    "id": "rollbytes",
+    "order": 5,
+    "group": "Industry",
+    "when": "Dec 2023 – Mar 2024",
+    "title": "UI/UX Designer",
+    "place": "RollBytes Inc."
+  },
+  {
+    "id": "able-studio",
+    "order": 6,
+    "group": "Industry",
+    "when": "May 2022 – May 2023",
+    "title": "UI/UX Design Intern",
+    "place": "Able Studio Co., Ltd."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "timesaw-puzzle",
+    "order": 1,
+    "title": "Timesaw Puzzle",
+    "role": "UI/UX designer and team lead",
+    "years": "2022–2025",
+    "outcome": "8/10 users said it helped them plan their day better",
+    "image": "/images/timesaw-puzzle.jpg",
+    "imageAlt": "Timesaw Puzzle app on two phones"
+  },
+  {
+    "id": "case-closed",
+    "order": 2,
+    "title": "Case Closed",
+    "role": "Team lead, designer and developer",
+    "years": "2025",
+    "outcome": "88% positive feedback",
+    "image": "/images/case-closed.jpg",
+    "imageAlt": "Case Closed title card, Tangible Interactive Detective Game, with a safe and suspect photos on a detective board"
+  },
+  {
+    "id": "mai-today",
+    "order": 3,
+    "title": "Mai.Today",
+    "role": "UI/UX designer at RollBytes Inc.",
+    "years": "2023–2024",
+    "outcome": "From messy UI to a 50% faster workflow",
+    "image": "/images/mai-today.jpg",
+    "imageAlt": "Mai.Today calendar app on a desktop and a phone"
+  },
+  {
+    "id": "eclat-law-firm",
+    "order": 4,
+    "title": "ECLAT Law Firm",
+    "role": "UI/UX designer",
+    "years": "2023",
+    "outcome": "A redesign that boosted engagement & SEO",
+    "image": "/images/eclat-law-firm.jpg",
+    "imageAlt": "ECLAT Law Firm website on a desktop and a phone"
+  }
+]
